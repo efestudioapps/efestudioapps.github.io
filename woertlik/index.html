@@ -4,31 +4,138 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wörtlik – Almanca kelime oyunu</title>
-<meta name="description" content="Wörtlik – Türkçe konuşanlar için Almanca kelime oyunu. Kelimeyi kur, Türkçesini gör. Google Play'de ücretsiz.">
+<meta name="description" content="Wörtlik: Türkçe konuşanlar için Almanca kelime oyunu. Tahtada kelime kur, Türkçesini gör, arkadaşınla karşılaş. Android'de ücretsiz, reklamsız.">
+<meta property="og:title" content="Wörtlik – Almanca kelime oyunu">
+<meta property="og:description" content="Almanca kelimeleri oyunla öğren: tahtada kelime kur, arkadaşınla karşılaş. Ücretsiz, reklamsız.">
+<meta property="og:image" content="https://efestudioapps.github.io/woertlik/media/og.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="icon.png">
 <link rel="stylesheet" href="../style.css">
+<style>
+@font-face{font-family:'Bricolage Grotesque';font-weight:800;font-display:swap;src:url(media/bricolage-grotesque-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'Bricolage Grotesque';font-weight:800;font-display:swap;src:url(media/bricolage-grotesque-latin-ext-800-normal.woff2) format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF}
+:root{--teal:#13808c;--tile:#f3dfb0;--tile-edge:#d6b878;--tile-ink:#2b2114;--display:'Bricolage Grotesque',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root{--teal:#4cc3cf}}
+.wrap{max-width:980px}
+h1,h2,.brand{font-family:var(--display);font-weight:800}
+h2{font-size:1.6rem;letter-spacing:-.02em;margin:64px 0 8px}
+.sub{color:var(--muted);margin:0 0 24px}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
+.tiles{display:flex;gap:6px;margin:0 0 20px}
+.tiles span{width:44px;height:46px;border-radius:8px;background:var(--tile);box-shadow:0 4px 0 var(--tile-edge);display:grid;place-items:center;font:800 24px var(--display);color:var(--tile-ink);position:relative}
+.tiles span i{position:absolute;right:4px;bottom:2px;font:700 10px system-ui,sans-serif;font-style:normal}
+.tiles span:nth-child(2),.tiles span:nth-child(6){background:var(--teal);box-shadow:0 4px 0 #0c5b64;color:#fff}
+.hero h1{font-size:clamp(2.1rem,5vw,3.2rem);line-height:1.05;margin:0 0 16px}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero .lead{margin:0 0 24px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px;font-size:1.05rem}
+.btn svg{flex:none}
+.note{color:var(--muted);font-size:.9rem}
+.phone{justify-self:center;width:min(300px,100%);aspect-ratio:9/16;border-radius:34px;padding:10px;background:#0d1312;box-shadow:0 24px 60px rgba(10,30,32,.28)}
+.phone video{width:100%;height:100%;border-radius:26px;display:block;object-fit:cover;background:#000}
+
+.shots{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 16px;margin:0 -16px;padding-left:16px;scrollbar-width:thin}
+.shots figure{flex:none;width:220px;margin:0;scroll-snap-align:start}
+.shots img{width:100%;height:auto;aspect-ratio:9/16;border-radius:18px;border:1px solid var(--line);display:block;background:var(--surface)}
+
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.f{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+.f h3{margin:12px 0 6px;font-size:1.05rem}
+.f p{margin:0;color:var(--muted);font-size:.95rem;line-height:1.5}
+.f .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--teal) 14%,transparent);color:var(--teal)}
+.f.new{border-color:var(--teal)}
+.f .tag{display:inline-block;margin-left:6px;font-size:.72rem;font-weight:700;color:var(--teal);border:1px solid var(--teal);border-radius:999px;padding:0 8px;vertical-align:2px}
+
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
+.facts div{text-align:center;padding:16px 8px;border-top:2px solid var(--teal)}
+.facts b{display:block;font:800 1.8rem var(--display);letter-spacing:-.02em}
+.facts span{color:var(--muted);font-size:.9rem}
+
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:0 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';color:var(--teal);font-size:1.3rem;line-height:1}
+details[open] summary::after{content:'–'}
+details p{margin:0 0 16px;color:var(--muted)}
+.end{margin-top:64px;text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:40px 20px}
+.end h2{margin:0 0 8px}
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;gap:32px}
+  .phone{width:min(260px,80%)}
+  .grid{grid-template-columns:1fr}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .shots figure{width:180px}
+  h2{margin-top:48px}
+}
+</style>
 </head>
 <body>
 <div class="wrap">
-<header><a class="brand" href="../">Efe Studio</a><nav><a href="gizlilik.html">Gizlilik</a><a href="../#iletisim">İletişim</a></nav></header>
-<div class="card" style="margin-bottom:24px"><img src="icon.png" alt="Wörtlik ikonu"><div><b>Wörtlik</b><span>Almanca kelime oyunu · Android · ücretsiz</span></div></div>
-<h1>Almancayı oynayarak öğren</h1>
-<p class="lead">Wörtlik, Türkçe konuşanlar için Almanca kelime oyunu. Harflerinden Almanca kelimeler kur; oynadığın her kelimenin Türkçe anlamını, artikelini ve örnek cümlesini gör.</p>
-<p><a class="btn" href="https://play.google.com/store/apps/details?id=com.efestudioapps.woertlik">Google Play'den indir</a></p>
-<h2>Neler var?</h2>
-<ul>
-<li><b>Arkadaşla oyna (yeni):</b> arkadaşını bağlantıyla, kodla ya da takma adıyla davet et; aynı tahtada sırayla oyna ya da canlı düelloda aynı harflerle yarış. Sıra sana gelince bildirim gelir, hamleden sonra emojiyle tepki verirsin.</li>
-<li><b>Kelime tahtası:</b> bonus kareli tahtada, senin seviyende oynayan rakiplere karşı kelime kur. Oynanan her kelimenin anlamı, artikeli, çoğulu ve örnek cümlesi kartta görünür.</li>
-<li><b>Sıfırdan başla:</b> hiç Almanca bilmiyorsan en sık 100 kelimeyi 5'er kelimelik kısa adımlarla öğren.</li>
-<li><b>Kısa oyunlar:</b> cümle tamamla, artikel oyunu (der / die / das, kurallarıyla), birleşik kelimeler, günün bulmacası, düello ve kelime avı.</li>
-<li><b>Kelime kutuları ve tekrar:</b> A1, A2, B1 ve “En önemli 100” kutuları; bilmediğin kelimeler defterine düşer ve unutmadan önce yeniden sorulur.</li>
-<li><b>Sözlük:</b> 13.750 kelime; 13.500'ünde örnek cümle ve Türkçe çevirisi. Günlük dilde kullanılan kelimeler ayrıca işaretli. Anlamsız, eski ya da çok nadir kelimeler kabul edilmez.</li>
-<li>Almanca sesli okuma, günlük hedef, açık ve koyu tema.</li>
-<li>Reklam yok. Arkadaşla oyna dışında her şey internetsiz çalışır; Arkadaşla oyna için yalnızca bir takma ad seçersin, hesap, e-posta ya da telefon numarası istenmez. Ayrıntılar <a href="gizlilik.html">gizlilik politikasında</a>.</li>
-</ul>
-<h2>Destek</h2>
-<p>Bir kelimenin anlamı yanlışsa oyundaki “Anlam yanlış mı?” düğmesini kullanabilir ya da <a href="mailto:efestudio.apps@gmail.com">efestudio.apps@gmail.com</a> adresine yazabilirsin.</p>
-<p><a href="gizlilik.html">Gizlilik politikası</a> · <a href="kaynaklar.html">Kaynaklar ve lisanslar</a></p>
-<footer>© 2026 Efe Studio</footer>
+<header><a class="brand" href="../">Efe Studio</a><nav><a href="#ozellikler">Özellikler</a><a href="#sss">Sorular</a><a href="gizlilik.html">Gizlilik</a></nav></header>
+
+<section class="hero">
+  <div>
+    <div class="tiles" aria-hidden="true"><span>W<i>3</i></span><span>Ö<i>8</i></span><span>R<i>1</i></span><span>T<i>1</i></span><span>L<i>2</i></span><span>I<i>1</i></span><span>K<i>4</i></span></div>
+    <h1>Almanca kelimeleri <em>oyunla</em> öğren, unutma.</h1>
+    <p class="lead">Wörtlik, Türkçe konuşanlar için bir Almanca kelime oyunu. Harflerinden kelime kur; oynadığın her kelimenin Türkçesini, artikelini ve örnek cümlesini hemen gör. Şimdi arkadaşınla da oynayabilirsin.</p>
+    <div class="cta">
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.efestudioapps.woertlik">Google Play'den indir</a>
+      <span class="note">Android · ücretsiz · reklamsız</span>
+    </div>
+  </div>
+  <div class="phone"><video src="media/arkadasla.mp4" poster="media/arkadasla.jpg" autoplay muted loop playsinline aria-label="Arkadaşla oyna tanıtım videosu"></video></div>
+</section>
+
+<div class="facts">
+  <div><b>13.750</b><span>kelime, Türkçe anlamıyla</span></div>
+  <div><b>13.500</b><span>örnek cümle ve çevirisi</span></div>
+  <div><b>A1–B1+</b><span>senin seviyende rakipler</span></div>
+  <div><b>0</b><span>reklam</span></div>
+</div>
+
+<h2>Ekranlar</h2>
+<p class="sub">Kaydırarak bak.</p>
+<div class="shots">
+  <figure><img src="media/oyun.webp" width="480" height="853" alt="Kelime tahtası: oynanan kelimenin Türkçesi kartta" loading="lazy"></figure>
+  <figure><img src="media/arkadas.webp" width="480" height="853" alt="Arkadaşla sırayla oyun" loading="lazy"></figure>
+  <figure><img src="media/duello.webp" width="480" height="853" alt="Canlı düello: aynı harfler" loading="lazy"></figure>
+  <figure><img src="media/kart.webp" width="480" height="853" alt="Kelime kartı: anlam, artikel, çoğul, örnek cümle" loading="lazy"></figure>
+  <figure><img src="media/sifir.webp" width="480" height="853" alt="Sıfırdan başla: 5 kelimelik adımlar" loading="lazy"></figure>
+  <figure><img src="media/bulmaca.webp" width="480" height="853" alt="Günün bulmacası" loading="lazy"></figure>
+  <figure><img src="media/artikel.webp" width="480" height="853" alt="Artikel oyunu: der, die, das" loading="lazy"></figure>
+  <figure><img src="media/kutu.webp" width="480" height="853" alt="Kelime kutuları ve tekrar" loading="lazy"></figure>
+</div>
+
+<h2 id="ozellikler">Neler var?</h2>
+<p class="sub">Her gün birkaç dakika; zorunluluk yok, ceza yok.</p>
+<div class="grid">
+  <div class="f"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></div><h3>Kelime tahtası</h3><p>Bonus kareli tahtada harflerinden kelime kur. Rakipler senin seviyende oynar; takılınca adım adım ipucu al.</p></div>
+  <div class="f new"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.2a5 5 0 0 1 6 4.8"/></svg></div><h3>Arkadaşla oyna <span class="tag">YENİ</span></h3><p>Bağlantıyla, kodla ya da takma adıyla davet et. Aynı tahtada sırayla oyna ya da canlı düelloda aynı harflerle yarış.</p></div>
+  <div class="f"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h6M8 11h6"/></svg></div><h3>Kelime kartı</h3><p>Her kelimenin Türkçe anlamı, artikeli, çoğulu, örnek cümlesi ve Almanca sesli okunuşu. İki anlamlı kelimelerde ikisi de.</p></div>
+  <div class="f"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v18M5 10l7-7 7 7"/></svg></div><h3>Sıfırdan başla</h3><p>Hiç Almanca bilmiyorsan en sık 100 kelimeyi 5'er kelimelik kısa adımlarla öğren: tanış, alıştır, bul.</p></div>
+  <div class="f"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></div><h3>Defter ve tekrar</h3><p>Bilmediğin kelimeler defterine düşer ve unutmadan önce yeniden sorulur. A1, A2, B1 kutularıyla çalış.</p></div>
+  <div class="f"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Kısa oyunlar</h3><p>Günün bulmacası, cümle tamamla, der/die/das, birleşik kelimeler (kühl + Schrank), düello ve kelime avı.</p></div>
+</div>
+
+<h2 id="sss">Sık sorulanlar</h2>
+<p class="sub">Aradığın cevap yoksa <a href="mailto:efestudio.apps@gmail.com">efestudio.apps@gmail.com</a> adresine yaz.</p>
+<details><summary>Ücretsiz mi, reklam var mı?</summary><p>Evet, ücretsiz. Reklam yok, uygulama içi satın alma yok.</p></details>
+<details><summary>İnternet gerekiyor mu?</summary><p>Hayır. Arkadaşla oyna dışında her şey internetsiz çalışır. Arkadaşla oyna için internet bağlantısı gerekir.</p></details>
+<details><summary>Hangi seviyeler için?</summary><p>Hiç bilmeyenler "Sıfırdan başla" ile başlar; oyun A1, A2, B1 ve üstü seviyelerde oynanır. Seviyeni oyunun başında seçer ya da 1 dakikalık testle bulursun. En çok, öğrendiği Almancayı pekiştirmek ve unutmamak isteyenlere uygun.</p></details>
+<details><summary>Arkadaşla oyna için hesap açmam gerekiyor mu?</summary><p>Hayır. Yalnızca bir takma ad seçersin; e-posta, telefon numarası ya da şifre istenmez. Serbest yazışma yok, yalnız hazır emoji tepkiler var; uygunsuz takma adları şikâyet edip engelleyebilirsin.</p></details>
+<details><summary>Hangi veriler toplanıyor?</summary><p>Oyunun kendisi verilerini yalnız telefonunda tutar. Arkadaşla oyna kullanırsan takma adın ve oyun verilerin sunucuda (Google Firebase, Frankfurt) saklanır ve 90 gün işlem olmazsa kendiliğinden silinir. Hepsini oyunun içinden de silebilirsin. Ayrıntılar <a href="gizlilik.html">gizlilik politikasında</a>.</p></details>
+<details><summary>iPhone'da var mı?</summary><p>Şimdilik yalnız Android'de, Google Play'de.</p></details>
+<details><summary>Bir kelimenin anlamı yanlış, ne yapayım?</summary><p>Kelime kartındaki "Anlam yanlış mı?" düğmesine bas ya da bize yaz; sözlüğü düzenli olarak düzeltiyoruz.</p></details>
+
+<div class="end">
+  <h2>Bugün birkaç kelimeyle başla.</h2>
+  <p class="sub">Ücretsiz, reklamsız, Türkçe.</p>
+  <a class="btn" href="https://play.google.com/store/apps/details?id=com.efestudioapps.woertlik">Google Play'den indir</a>
+</div>
+
+<footer><a href="gizlilik.html">Gizlilik politikası</a> · <a href="kaynaklar.html">Kaynaklar ve lisanslar</a> · <a href="mailto:efestudio.apps@gmail.com">İletişim</a><br>© 2026 Efe Studio · Google Play, Google LLC'nin ticari markasıdır.</footer>
 </div>
 </body>
 </html>
